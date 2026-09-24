@@ -12,6 +12,21 @@ Downloads are on the [releases page](https://github.com/ahmmedrejowan/tessera/re
 
 Each release also lists a `SHA256SUMS` file, so you can check a download is the one that was built.
 
+## With a package manager
+
+The shortest route on every system, and the one that keeps itself up to date.
+
+| System | What to type |
+|--------|--------------|
+| macOS | `brew tap ahmmedrejowan/tessera && brew install --cask tessera` |
+| Windows | `winget install Rejowan.Tessera` |
+| Windows, Scoop | `scoop bucket add tessera https://github.com/ahmmedrejowan/scoop-tessera` then `scoop install tessera` |
+| Windows, Chocolatey | `choco install tessera` |
+| Arch Linux | `yay -S tessera-bin` |
+
+On a Mac this is worth preferring: Homebrew clears the download flag as it installs, so macOS opens
+Tessera straight away and none of the next section applies to you.
+
 ## The first time you open it
 
 Tessera is free software, and the builds are not notarised by Apple or signed with a Windows
