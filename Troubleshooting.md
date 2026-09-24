@@ -1,9 +1,15 @@
 # Troubleshooting
 
-## macOS says Tessera is damaged
+## macOS will not open Tessera
 
-It is not. The build is not signed with a paid Apple certificate. Right-click Tessera in
-Applications, choose Open, then Open again. Only the first time. See [Installing](Installing).
+macOS says it cannot verify Tessera is free from malware, because the build is not notarised by
+Apple. Press Done, then open System Settings, Privacy & Security, scroll to Security, and press
+Open Anyway beside Tessera. Confirm with Touch ID or your password, then press Open. Only the
+first time. On macOS 14 and earlier, right-click Tessera and choose Open instead.
+
+If it says Tessera is **damaged**, the download was flagged on the way in rather than the signature
+being unrecognised: `xattr -dr com.apple.quarantine /Applications/Tessera.app`. See
+[Installing](Installing).
 
 ## A pack shows no pictures
 

@@ -14,23 +14,36 @@ Each release also lists a `SHA256SUMS` file, so you can check a download is the 
 
 ## The first time you open it
 
-Tessera is free software, and the builds are not signed with a paid certificate. Apple charges
-99 dollars a year for that, and Windows certificates cost more; neither is going to happen for a
-free program. So each system asks once, and only once.
+Tessera is free software, and the builds are not notarised by Apple or signed with a Windows
+certificate. Apple charges 99 dollars a year for notarising, and Windows certificates cost more and
+now have to live on a hardware token; neither is going to happen for a free program. So each system
+asks once, and only once.
 
 ### macOS
 
-Double-clicking will say **"Tessera is damaged and can't be opened"**. It is not damaged; macOS
-says that about anything it cannot check with Apple.
+Double-clicking will say macOS **cannot verify that Tessera is free from malware**. It says that
+about anything it cannot check with Apple, which means anything not notarised. Nothing is wrong
+with your download.
 
 1. Drag Tessera into Applications.
-2. **Right-click** (or Control-click) Tessera in Applications.
-3. Choose **Open**.
-4. In the box that appears, choose **Open** again.
+2. Double-click it, then press **Done** on the warning.
+3. Apple menu, **System Settings**, **Privacy & Security**.
+4. Scroll down to **Security**. There is a line saying Tessera was blocked.
+5. Press **Open Anyway**, and confirm with Touch ID or your password.
+6. Press **Open** on the last box.
 
 After that it opens normally, for good.
 
-If you would rather do it in the terminal: `xattr -dr com.apple.quarantine /Applications/Tessera.app`.
+On **macOS 14 and earlier** there is a shorter way: right-click (or Control-click) Tessera in
+Applications, choose **Open**, then **Open** again. Apple removed that shortcut in macOS 15, which
+is why the steps above exist.
+
+If it says **"Tessera is damaged"** instead, the download itself was flagged on the way in. Clear
+the flag and open it again:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Tessera.app
+```
 
 ### Windows
 
