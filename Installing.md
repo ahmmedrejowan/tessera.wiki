@@ -6,11 +6,20 @@ Downloads are on the [releases page](https://github.com/ahmmedrejowan/tessera/re
 |---|---|
 | macOS, Apple Silicon (M1 and newer) | the `arm64` `.dmg` |
 | macOS, Intel | the `x64` `.dmg` |
-| Windows 10 and 11 | the `.exe` |
+| Windows 10 and 11 | the `x64` `.exe`, or the `.zip` for a portable copy |
+| Windows on Arm | the `arm64` `.exe` |
 | Linux, anywhere | the `.AppImage` |
 | Debian and Ubuntu | the `.deb` |
+| Fedora and openSUSE | the `.rpm` |
 
-Each release also lists a `SHA256SUMS` file, so you can check a download is the one that was built.
+Each release also lists a `SHA256SUMS` file, so you can check a download is the one that was built,
+and every file carries a signed record of the commit and workflow it came from:
+
+```bash
+gh attestation verify <file> -R ahmmedrejowan/tessera
+```
+
+But most people should use a package manager instead.
 
 ## With a package manager
 
