@@ -37,6 +37,19 @@ npm run package      # an unpacked app in release/, for a quick look
 npm run dist         # installers for this computer
 ```
 
+`npm run dist` builds for the system it runs on, and only that one: none of these can be made from
+another. What each needs and leaves in `release/`:
+
+| On | Also needs | You get |
+|----|-----------|---------|
+| macOS | Xcode command line tools (`xcode-select --install`) | `.dmg` and `.zip`, for Apple Silicon and Intel |
+| Windows | nothing further: there is no native code to compile | an installer and a portable `.zip`, x64 and Arm |
+| Linux | `rpm` as well, if you want the `.rpm` on a Debian-like system | `.AppImage`, `.deb` and `.rpm` |
+
+A build from a clean clone is the same build the release workflow publishes. That is what the
+`SHA256SUMS` files and `gh attestation verify` are for: you can check it rather than take it on
+trust.
+
 macOS builds are signed ad hoc (`scripts/adhoc-sign.cjs`) unless certificates are present. The
 release workflow signs and notarises when the repository has the secrets for it, and otherwise
 produces the same unsigned builds anyone can make.

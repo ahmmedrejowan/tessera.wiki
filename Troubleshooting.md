@@ -3,12 +3,19 @@
 ## macOS will not open Tessera
 
 macOS says it cannot verify Tessera is free from malware, because the build is not notarised by
-Apple. Press Done, then open System Settings, Privacy & Security, scroll to Security, and press
-Open Anyway beside Tessera. Confirm with Touch ID or your password, then press Open. Only the
-first time. On macOS 14 and earlier, right-click Tessera and choose Open instead.
+Apple. One line clears it, once Tessera is in Applications:
 
-If it says Tessera is **damaged**, the download was flagged on the way in rather than the signature
-being unrecognised: `xattr -dr com.apple.quarantine /Applications/Tessera.app`. See
+```bash
+xattr -dr com.apple.quarantine /Applications/Tessera.app
+```
+
+That removes the flag a browser puts on a download, which is the whole reason for the warning, and
+is what Homebrew does for you. The same line fixes **"Tessera is damaged"**, which is the same
+flag reported differently.
+
+Without Terminal: press Done, then open System Settings, Privacy & Security, scroll to Security,
+and press Open Anyway beside Tessera. Confirm with Touch ID or your password, then press Open. Only
+the first time. On macOS 14 and earlier, right-click Tessera and choose Open instead. See
 [Installing](Installing).
 
 ## A pack shows no pictures

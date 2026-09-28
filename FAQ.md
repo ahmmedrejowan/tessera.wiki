@@ -21,10 +21,15 @@ Yes, and free software: GPL-3.0-or-later. You can read how it works, change it, 
 
 **Why does macOS say it cannot verify Tessera is free from malware?**
 Because the build is not notarised by Apple, which costs ninety-nine dollars a year that a free
-program would rather not spend. Press Done on the warning, then open System Settings, Privacy &
-Security, scroll to Security, and press Open Anyway beside Tessera. Confirm with Touch ID or your
-password, then press Open. Only the first time. On macOS 14 and earlier, right-clicking Tessera and
-choosing Open does the same thing.
+program would rather not spend. One line clears it, once Tessera is in Applications:
+`xattr -dr com.apple.quarantine /Applications/Tessera.app`. That removes the flag a browser puts on
+a download, which is what the warning is about, and is what Homebrew does for you. It is a check
+you are switching off, so do it for software you mean to trust.
+
+Without Terminal: press Done on the warning, then open System Settings, Privacy & Security, scroll
+to Security, and press Open Anyway beside Tessera. Confirm with Touch ID or your password, then
+press Open. Only the first time. On macOS 14 and earlier, right-clicking Tessera and choosing Open
+does the same thing.
 
 ## Your files
 
